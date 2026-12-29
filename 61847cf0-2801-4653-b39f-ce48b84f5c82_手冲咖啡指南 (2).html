@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一杯手冲的时间 · 手冲咖啡备忘</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@200;300;400;500&display=swap">
+<style>
+/* ===== 基础 ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#fbfbfa;
+  --paper2:#ffffff;
+  --ink:#121110;
+  --ink2:#3a3733;
+  --dim:#7d7872;
+  --line:#e7e5e1;
+  --line2:#cdc9c3;
+  --gold:#9a8a70;
+  --gold-l:#b3a488;
+  --espresso:#141312;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;
+  line-height:1.85;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+}
+body::after{display:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px;position:relative;z-index:1}
+
+/* ===== 顶栏 ===== */
+.top{
+  position:sticky;top:0;z-index:40;background:rgba(247,244,238,.9);
+  backdrop-filter:blur(16px) saturate(130%);border-bottom:1px solid var(--line);
+}
+.top-in{max-width:1080px;margin:0 auto;padding:0 32px;height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .mark{
+  width:15px;height:15px;border:1px solid var(--ink);position:relative;flex:none;
+}
+.brand .mark::after{
+  content:"";position:absolute;inset:3px;background:var(--ink);
+}
+.brand .name{font-family:var(--serif);font-size:15.5px;font-weight:600;letter-spacing:.14em}
+.brand .sub{font-size:10.5px;letter-spacing:.32em;color:var(--dim);text-transform:uppercase;margin-left:4px}
+.top nav{display:flex;gap:34px;font-size:12.5px;letter-spacing:.16em;color:var(--ink2)}
+.top nav a{color:inherit;text-decoration:none;position:relative;padding:6px 0;transition:color .3s var(--ease)}
+.top nav a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--ink);transition:width .35s var(--ease);
+}
+.top nav a:hover{color:var(--ink)}
+.top nav a:hover::after{width:100%}
+
+/* ===== 首屏 ===== */
+.hero{position:relative;padding:96px 0 78px;border-bottom:1px solid var(--line)}
+.hero-meta{
+  display:flex;align-items:center;gap:14px;justify-content:center;
+  font-size:10.5px;letter-spacing:.34em;color:var(--dim);text-transform:uppercase;margin-bottom:40px;
+}
+.hero-meta i{display:block;width:44px;height:1px;background:var(--line2)}
+.hero h1{
+  font-family:var(--serif);font-weight:900;text-align:center;
+  font-size:clamp(38px,6.2vw,74px);line-height:1.16;letter-spacing:.02em;margin-bottom:26px;
+}
+.hero h1 em{
+  font-style:normal;
+  color:#8b7d68;letter-spacing:.04em;
+}
+.hero .lead{
+  max-width:520px;margin:0 auto;text-align:center;color:var(--ink2);
+  font-size:15px;line-height:2.1;font-weight:300;
+}
+.hero .rule{width:1px;height:56px;background:var(--line2);margin:44px auto 0}
+.vertical{
+  position:absolute;right:2px;top:158px;writing-mode:vertical-rl;
+  font-family:var(--sans);font-size:10px;letter-spacing:.46em;color:#a9a49d;text-transform:uppercase;
+}
+
+/* ===== 区块通用 ===== */
+section.wrap{padding:100px 0}
+.sec-head{display:flex;align-items:flex-end;gap:18px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:44px}
+.sec-head .no{
+  font-family:var(--serif);font-size:11px;letter-spacing:.28em;color:var(--dim);padding-bottom:6px;
+}
+.sec-head h2{font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);font-weight:600;letter-spacing:.06em;line-height:1.4}
+.sec-head .hint{margin-left:auto;font-size:11px;letter-spacing:.2em;color:var(--dim);padding-bottom:8px}
+
+/* ===== 计算器 ===== */
+.calc{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:start}
+.panel{background:var(--paper2);border:1px solid var(--line);border-radius:3px;padding:34px 32px;transition:border-color .4s var(--ease),box-shadow .4s var(--ease)}
+.panel:hover{border-color:var(--line2);box-shadow:0 18px 46px rgba(80,55,25,.06)}
+.panel h3{
+  font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.22em;
+  padding-bottom:14px;margin-bottom:26px;border-bottom:1px solid var(--line);
+}
+.row{margin-bottom:28px}
+.row:last-of-type{margin-bottom:0}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--ink2);letter-spacing:.08em;margin-bottom:12px}
+.lab b{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--ink);
+  margin-top:-5px;box-shadow:0 0 0 4px rgba(20,19,18,.08);transition:box-shadow .3s var(--ease);
+}
+input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 7px rgba(20,19,18,.10)}
+input[type=range]::-moz-range-track{height:1px;background:var(--line2)}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border:none;border-radius:50%;background:var(--ink)}
+
+.seg{display:flex;border:1px solid var(--line2)}
+.seg button{
+  flex:1;padding:11px 0;font-family:var(--sans);font-size:12.5px;letter-spacing:.16em;cursor:pointer;
+  border:none;border-right:1px solid var(--line);background:transparent;color:var(--ink2);transition:.3s var(--ease);
+}
+.seg button:last-child{border-right:none}
+.seg button:hover{background:#f4f3f0;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#f7f6f4}
+
+.result{
+  margin-top:30px;padding:26px 24px;border:1px solid var(--line2);
+  background:#fcfcfb;
+}
+.result .big{font-family:var(--serif);font-size:52px;font-weight:400;line-height:1;letter-spacing:-.01em}
+.result .big small{font-family:var(--sans);font-size:12px;font-weight:300;color:var(--dim);letter-spacing:.24em;margin-left:10px}
+.result .sub{font-size:12.5px;color:var(--ink2);letter-spacing:.06em;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+
+.spec{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.spec div{padding:18px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spec span{display:block;font-size:10.5px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase;margin-bottom:8px}
+.spec b{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.04em}
+.note{margin-top:26px;font-size:12.5px;line-height:2;color:var(--ink2);font-weight:300}
+
+/* ===== 计时器 ===== */
+.brew{display:grid;grid-template-columns:.86fr 1.14fr;gap:30px;align-items:stretch}
+.clock{
+  background:var(--espresso);color:#f3e8d8;padding:40px 32px;border-radius:3px;
+  display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+}
+.clock::before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.10);pointer-events:none}
+.clock .label{font-size:10px;letter-spacing:.34em;color:rgba(255,255,255,.42);text-transform:uppercase}
+.clock .t{
+  font-family:var(--serif);font-size:clamp(48px,6vw,64px);font-weight:400;letter-spacing:.04em;line-height:1;
+  color:#fbfaf8;margin:26px 0 10px;
+}
+.clock .stage{font-size:12.5px;color:rgba(255,255,255,.52);letter-spacing:.08em;line-height:1.9;min-height:2.6em}
+.clock .btns{display:flex;gap:10px;margin-top:28px}
+.clock button{
+  font-family:var(--sans);font-size:12px;letter-spacing:.22em;padding:12px 24px;cursor:pointer;
+  background:transparent;color:#e9e6e1;border:1px solid rgba(255,255,255,.20);border-radius:2px;
+  transition:.32s var(--ease);
+}
+.clock button:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.42)}
+.clock button.main{background:#f2f0ec;border-color:#f2f0ec;color:#121110;font-weight:500;letter-spacing:.18em}
+.clock button.main:hover{background:#ffffff}
+
+.steps{list-style:none;display:flex;flex-direction:column;justify-content:center}
+.steps li{
+  display:flex;gap:22px;padding:16px 18px;border-bottom:1px solid var(--line);
+  transition:.4s var(--ease);border-left:1px solid transparent;
+}
+.steps li:first-child{border-top:1px solid var(--line)}
+.steps li .idx{font-family:var(--serif);font-size:11px;letter-spacing:.16em;color:var(--dim);min-width:52px;padding-top:4px}
+.steps li .txt b{display:block;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.1em;margin-bottom:2px}
+.steps li .txt span{font-size:12.5px;color:var(--dim);font-weight:300}
+.steps li.active{border-left-color:var(--ink);background:linear-gradient(90deg,#f4f3f0,transparent 85%)}
+.steps li.active .idx{color:var(--ink2)}
+.steps li.active .txt b{color:var(--ink)}
+.steps li.active .txt span{color:var(--ink2)}
+
+/* ===== 表格 ===== */
+.table-wrap{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-weight:300}
+th,td{padding:16px 14px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{
+  font-family:var(--sans);font-size:11px;font-weight:400;letter-spacing:.22em;color:#857463;
+  text-transform:uppercase;border-bottom:1px solid var(--line2);padding-bottom:14px;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .3s var(--ease)}
+tbody tr:hover{background:#f7f6f4}
+td:first-child{font-family:var(--serif);font-size:14.5px;font-weight:600;letter-spacing:.08em}
+
+/* ===== FAQ ===== */
+.faq{border-top:1px solid var(--line2)}
+.q{border-bottom:1px solid var(--line)}
+.q button{
+  width:100%;display:flex;align-items:center;gap:26px;text-align:left;background:none;border:none;
+  cursor:pointer;padding:24px 2px;font-family:var(--sans);font-size:14.5px;font-weight:300;color:var(--ink);
+  letter-spacing:.04em;transition:color .3s var(--ease);
+}
+.q button .n{font-family:var(--serif);font-size:11px;letter-spacing:.2em;color:var(--dim);min-width:30px}
+.q button i{
+  margin-left:auto;position:relative;width:11px;height:11px;flex:none;
+  transition:transform .45s var(--ease);
+}
+.q button i::before,.q button i::after{
+  content:"";position:absolute;background:var(--ink2);transition:background .3s var(--ease);
+}
+.q button i::before{left:0;top:5px;width:11px;height:1px}
+.q button i::after{left:5px;top:0;width:1px;height:11px}
+.q button:hover i::before,.q button:hover i::after{background:var(--ink)}
+.q button:hover{color:#000}
+.q.open button i{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+.q.open .a{max-height:240px}
+.q .a p{
+  padding:0 2px 26px 42px;margin-left:14px;font-size:13px;line-height:2.05;color:var(--ink2);font-weight:300;
+  border-left:1px solid var(--line2);
+}
+
+/* ===== 页脚 ===== */
+footer{border-top:1px solid var(--line);padding:46px 0 64px;margin-top:20px}
+.foot{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap}
+.foot div{font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.foot b{font-family:var(--serif);font-weight:600;color:var(--ink2);letter-spacing:.14em}
+
+/* ===== 响应式 ===== */
+@media(max-width:900px){
+  .calc,.brew{grid-template-columns:1fr}
+  .top nav{display:none}
+  section.wrap{padding:76px 0}
+  .hero{padding:64px 0 52px}
+  .vertical{display:none}
+  .sec-head{flex-wrap:wrap;gap:10px}
+  .sec-head .hint{margin-left:0}
+  .result .big{font-size:42px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 22px}
+  .hero h1{font-size:34px}
+  .table-wrap{overflow-x:auto}
+  table{min-width:520px}
+  .q .a p{padding-left:16px;margin-left:0;border-left:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="mark"></span>
+      <span class="name">一杯手冲</span>
+      <span class="sub">Pour Over</span>
+    </div>
+    <nav>
+      <a href="#calc">参数</a>
+      <a href="#brew">冲煮</a>
+      <a href="#table">速查</a>
+      <a href="#faq">问答</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero wrap">
+  <div class="hero-meta"><i></i>Issue 01 · 手冲备忘 · 参数与时间<i></i></div>
+  <h1>一杯手冲的<em>时间</em></h1>
+  <p class="lead">十五克的粉，两百四十克的水，两分半钟。<br>手冲不难，难的是把水、温度与时间放在对的位置上。</p>
+  <div class="rule"></div>
+  <div class="vertical">POUR OVER COFFEE · 手冲备忘</div>
+</div>
+
+<!-- ===== 参数 ===== -->
+<section id="calc" class="wrap">
+  <div class="sec-head">
+    <span class="no">01</span>
+    <h2>先算一遍参数</h2>
+    <span class="hint">拖动滑块 · 数值即时变化</span>
+  </div>
+
+  <div class="calc">
+    <div class="panel">
+      <h3>粉 水 比 · 水 温 · 份 量</h3>
+
+      <div class="row">
+        <div class="lab"><span>杯子数</span><span id="cupsTip" style="font-size:11.5px;letter-spacing:.1em;color:#96897a">1 杯 · 约 240 g</span></div>
+        <div class="seg" id="cups">
+          <button class="on" data-cups="1">一 杯</button>
+          <button data-cups="2">两 杯</button>
+          <button data-cups="3">三 杯</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="lab"><span>粉水比</span><b id="ratioTip">1 : 16</b></div>
+        <input type="range" id="ratio" min="13" max="18" step="0.5" value="16">
+      </div>
+
+      <div class="row">
+        <div class="lab"><span>水温</span><b id="tempTip">92 ℃</b></div>
+        <input type="range" id="temp" min="80" max="96" step="1" value="92">
+      </div>
+
+      <div class="result">
+        <div class="big" id="outWater">240<small>G 水</small></div>
+        <div class="sub" id="outBean">用粉 15.0 g · 水温 92 ℃ · 总时长约 2′10″</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h3>研 磨 与 器 具</h3>
+        <div class="spec">
+          <div><span>Grind</span><b id="outGrind">中细偏中</b></div>
+          <div><span>Dripper</span><b>V60</b></div>
+          <div><span>Filter</span><b>漂白锥形</b></div>
+          <div><span>Pour</span><b>3 段</b></div>
+        </div>
+        <p class="note">
+          粉水比 1 : 15 更浓、1 : 18 更清爽；水温越高萃取越快——浅烘豆用 92–94 ℃，
+          深烘豆降到 88–90 ℃ 以免发苦。粉量越大，总时长相应拉长 15–20 秒。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 冲煮 ===== -->
+<section id="brew" class="wrap">
+  <div class="sec-head">
+    <span class="no">02</span>
+    <h2>跟着计时冲一杯</h2>
+    <span class="hint">点击开始 · 按段落注水</span>
+  </div>
+
+  <div class="brew">
+    <div class="clock">
+      <div>
+        <div class="label">Brewing Timer</div>
+        <div class="t" id="clock">0:00</div>
+        <div class="stage" id="stage">准备好滤纸与热水，点击开始</div>
+      </div>
+      <div class="btns">
+        <button class="main" id="startBtn">开 始</button>
+        <button id="resetBtn">重 置</button>
+      </div>
+    </div>
+
+    <ul class="steps" id="stepList">
+      <li data-from="0" data-to="30">
+        <span class="idx">00–30</span>
+        <span class="txt"><b>闷 蒸</b><span>注水至粉量的 2 倍，等二氧化碳排出</span></span>
+      </li>
+      <li data-from="30" data-to="75">
+        <span class="idx">30–75</span>
+        <span class="txt"><b>第一段注水</b><span>小水流绕圈，注到总水量的六成</span></span>
+      </li>
+      <li data-from="75" data-to="130">
+        <span class="idx">75–130</span>
+        <span class="txt"><b>第二段注水</b><span>加大水流，把剩余水量注完</span></span>
+      </li>
+      <li data-from="130" data-to="150">
+        <span class="idx">130–150</span>
+        <span class="txt"><b>收 尾</b><span>轻摇滤杯，待水滴尽即完成</span></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 速查表 ===== -->
+<section id="table" class="wrap">
+  <div class="sec-head">
+    <span class="no">03</span>
+    <h2>烘焙度速查表</h2>
+    <span class="hint">记不住就用这张表</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>烘焙度</th><th>水温</th><th>粉水比</th><th>研磨</th><th>风味走向</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>浅　烘</td><td>92–94 ℃</td><td>1 : 16</td><td>中细</td><td>花香、柑橘、茶感</td></tr>
+        <tr><td>中　烘</td><td>90–92 ℃</td><td>1 : 15.5</td><td>中细</td><td>坚果、焦糖、平衡</td></tr>
+        <tr><td>中深烘</td><td>88–90 ℃</td><td>1 : 15</td><td>中等</td><td>可可、红糖、醇厚</td></tr>
+        <tr><td>深　烘</td><td>86–88 ℃</td><td>1 : 14</td><td>中粗</td><td>黑巧、烟熏、回甘长</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="wrap">
+  <div class="sec-head">
+    <span class="no">04</span>
+    <h2>几个常被问到的问题</h2>
+    <span class="hint">点击展开</span>
+  </div>
+
+  <div class="faq">
+    <div class="q">
+      <button><span class="n">01</span>为什么我的咖啡总是发酸？<i></i></button>
+      <div class="a"><p>多半是萃取不足：水温偏低、研磨偏粗或注水太快。先把水温提高 2 ℃，再把研磨调细一档，通常就回来了。</p></div>
+    </div>
+    <div class="q">
+      <button><span class="n">02</span>苦涩、尾韵发干怎么办？<i></i></button>
+      <div class="a"><p>与上一条相反，是萃取过度。降低水温、调粗研磨，或者缩短最后一段的注水时间。</p></div>
+    </div>
+    <div class="q">
+      <button><span class="n">03</span>没有温度计和秤，还能冲吗？<i></i></button>
+      <div class="a"><p>可以，但要接受波动。水烧开后静置约 40 秒大致接近 92 ℃；用常见的马克杯估水量。先固定一个组合，再逐步微调。</p></div>
+    </div>
+    <div class="q">
+      <button><span class="n">04</span>一定要三段注水吗？<i></i></button>
+      <div class="a"><p>不必。一段注水（一刀流）更简单、甜感更集中；三段注水层次更分明。两种都值得试，差别在手感而不在高低。</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>一杯手冲 · 备忘</b>　参数仅供参考，好喝才是标准</div>
+    <div>单文件 HTML · 无框架 · 无外部图片</div>
+  </div>
+</footer>
+
+<script>
+/* ===== 参数计算 ===== */
+const state = { cups: 1, ratio: 16, temp: 92 };
+const $ = id => document.getElementById(id);
+
+function render(){
+  const water = state.cups * 240;
+  const bean = water / state.ratio;
+  $('outWater').innerHTML = Math.round(water) + '<small>G 水</small>';
+  $('outBean').textContent = `用粉 ${bean.toFixed(1)} g · 水温 ${state.temp} ℃ · 总时长约 ${
+    bean < 16 ? "2′10″" : bean < 26 ? "2′30″" : "3′10″"}`;
+  $('ratioTip').textContent = '1 : ' + state.ratio;
+  $('tempTip').textContent = state.temp + ' ℃';
+  $('cupsTip').textContent = state.cups + ' 杯 · 约 ' + water + ' g';
+  $('outGrind').textContent = state.ratio >= 17 ? '中细' : state.ratio >= 15 ? '中细偏中' : '中等';
+  document.querySelectorAll('#cups button').forEach(b =>
+    b.classList.toggle('on', +b.dataset.cups === state.cups));
+}
+
+$('ratio').addEventListener('input', e => { state.ratio = +e.target.value; render(); });
+$('temp').addEventListener('input', e => { state.temp = +e.target.value; render(); });
+document.querySelectorAll('#cups button').forEach(b => {
+  b.addEventListener('click', () => { state.cups = +b.dataset.cups; render(); });
+});
+render();
+
+/* ===== 冲煮计时 ===== */
+let sec = 0, timerId = null, running = false;
+const total = 150;
+const steps = [...document.querySelectorAll('#stepList li')];
+
+function fmt(s){
+  const m = Math.floor(s / 60), r = s % 60;
+  return m + ':' + String(r).padStart(2, '0');
+}
+function stageOf(s){
+  if (s === 0) return '准备好滤纸与热水，点击开始';
+  if (s >= total) return '完成，趁热喝吧';
+  if (s < 30) return '闷蒸中：注水至粉量的 2 倍';
+  if (s < 75) return '第一段：小水流绕圈至六成水量';
+  if (s < 130) return '第二段：加大水流注完剩余水量';
+  return '收尾：等待滴尽，轻摇滤杯';
+}
+function paint(){
+  $('clock').textContent = fmt(Math.min(sec, total));
+  $('stage').textContent = stageOf(sec);
+  steps.forEach(li => {
+    const from = +li.dataset.from, to = +li.dataset.to;
+    li.classList.toggle('active', sec >= from && sec < to);
+  });
+}
+function tick(){
+  sec++;
+  paint();
+  if (sec >= total) stop();
+}
+function stop(){
+  running = false; clearInterval(timerId);
+  $('startBtn').textContent = sec >= total ? '再来一杯' : '继 续';
+}
+$('startBtn').addEventListener('click', () => {
+  if (sec >= total) { sec = 0; paint(); }
+  if (running) { stop(); return; }
+  running = true; $('startBtn').textContent = '暂 停';
+  timerId = setInterval(tick, 1000);
+  paint();
+});
+$('resetBtn').addEventListener('click', () => {
+  clearInterval(timerId); running = false; sec = 0;
+  $('startBtn').textContent = '开 始'; paint();
+});
+paint();
+
+/* ===== FAQ ===== */
+document.querySelectorAll('.q button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const q = btn.parentElement;
+    document.querySelectorAll('.q').forEach(o => { if (o !== q) o.classList.remove('open'); });
+    q.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
